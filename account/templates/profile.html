@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}profile{% endblock %}
+
+{{% block content %}
+<h2>پروفایل کاربری</h2>
+
+<table border="1">
+    <tr><th>نام</th><td>{{ user.first_name }}</td></tr>
+    <tr><th>نام خانوادگی</th><td>{{ user.last_name }}</td></tr>
+    <tr><th>شماره تماس</th><td>{{ user.phone }}</td></tr>
+    <tr><th>ایمیل</th><td>{{ user.email_address }}</td></tr>
+    <tr><th>آدرس</th><td>{{ user.address }}</td></tr>
+</table>
+
+<hr>
+
+<h2>سفارش‌های من</h2>
+
+{% if orders %}
+    {% for order in orders %}
+        <div style="border:1px solid #ccc; margin-bottom:10px; padding:10px;">
+            <p>شماره سفارش: {{ order.id }}</p>
+            <p>تاریخ: {{ order.created }}</p>
+            <p>وضعیت:
+                {% if order.status == 'pending' %} در انتظار پرداخت {% endif %}
+                {% if order.status == 'paid' %} پرداخت شده {% endif %}
+                {% if order.status == 'canceled' %} لغو شده {% endif %}
+            </p>
+            <p>جمع کل: {{ order.get_total_cost }} تومان</p>
+
+            <h4>آیتم‌ها:</h4>
+            <ul>
+                {% for item in order.items.all %}
+                    <li>{{ item.product.name }} - {{ item.quantity }} عدد - {{ item.get_cost }} تومان</li>
+                {% endfor %}
+            </ul>
+
+            {% if order.status != 'canceled' and not order.paid %}
+                <a href="{% url 'cancel_order' order.id %}" style="color:red;">لغو سفارش</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>تا کنون سفارشی ثبت نکرده‌اید.</p>
+{% endif %}
+    <a href="{% url 'account:logout' %}">خروج</a>
+{% endblock %}

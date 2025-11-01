@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}logout{% endblock %}
+
+{% block content %}
+<h1>خارج شدید</h1>
+    <a href="{% url 'account:login' %}">ورود مجدد</a>
+{% endblock %}

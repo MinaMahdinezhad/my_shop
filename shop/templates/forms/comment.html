@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}product comment{% endblock %}
+
+{% block content %}
+    {% if comment %}
+        کامنت شما ثبت شد.
+        <a href="{{ product.get_absolute_url }}">بازگشت به محصول</a>
+    {% else %}
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="افزودن کامنت">
+    </form>
+    {% endif %}
+{% endblock %}
+</html>
