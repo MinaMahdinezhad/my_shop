@@ -60,7 +60,7 @@ class UserRegistrationAPIView(generics.CreateAPIView):
 class OrderListAPIView(generics.ListAPIView):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
-    permission_classes = [IsAdminMina]
+    permission_classes = [IsAdminUser]
 
 
 class OrderDetailAPIView(generics.RetrieveAPIView):

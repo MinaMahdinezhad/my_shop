@@ -13,6 +13,15 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 
+ENV_FILE = '/etc/my_shop.env'
+
+if os.path.exists(ENV_FILE):
+    with open(ENV_FILE) as f:
+        for line in f:
+            if '=' in line:
+                key, value = line.strip().split('=', 1)
+                os.environ[key] = value
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -97,6 +106,7 @@ DATABASES = {
         'NAME': 'shop',
         'USER': 'shop_admin',
         'PASSWORD': '1234',
+        'HOST':	'127.0.0.1',
         'PORT': '5432'
     }
 }
@@ -137,7 +147,7 @@ AUTH_USER_MODEL = 'account.ShopUser'
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/images/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'images')
 

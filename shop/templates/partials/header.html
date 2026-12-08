@@ -21,7 +21,7 @@
                                     <a href="{% url 'account:profile' %}" class="text-white">{{ request.user.username }}</a>
                                 </div>
                             {% else %}
-                                <a href="{% url 'account:login' class="btn btn-sm btn-danger mb-0 mx-2" %}">ورود</a>
+                                <a href="{% url 'account:login'%}" class="btn btn-sm btn-danger mb-0 mx-2">ورود</a>
                             {% endif %}
 
                             <div class="header-nav-features-dropdown" id="headerTopCartDropdown">
